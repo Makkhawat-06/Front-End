@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Thai } from "next/font/google";
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./globals.css";
 
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body
         className={`${notoSansThai.className} flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased`}
       >
+        <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
