@@ -1,6 +1,6 @@
-# เว็บไซต์ Next.js ส่วนตัวบน Docker พร้อมประวัติการพัฒนาด้วย Git
+# เว็บไซต์ Portfolio ส่วนตัว (Next.js + Tailwind CSS v4 + Docker + Git)
 
-โปรเจกต์ใบงานที่ 1 พัฒนาด้วย **Next.js**, **TypeScript**, **Tailwind CSS** และรันผ่าน **Docker Compose**
+โปรเจกต์ใบงานที่ 1 และ 2 พัฒนาด้วย **Next.js**, **TypeScript**, **Tailwind CSS v4**, **CSS Modules**, และรันผ่าน **Docker Compose**
 
 ## ข้อมูลผู้จัดทำ
 
@@ -12,10 +12,18 @@
 
 ## โครงสร้างหน้าเว็บและ API
 
-- `/` — หน้าแรกแสดงชื่อ-นามสกุล รายการทักษะ และปุ่ม Counter
-- `/about` — หน้าข้อมูลส่วนตัวของนักศึกษา
-- `/contact` — หน้าข้อมูลช่องทางติดต่อ
+- `/` — หน้าแรกแบบ Responsive (Hero Section, จุดเด่น 4 การ์ด และ Interactive Counter)
+- `/about` — หน้าข้อมูลส่วนตัวและความสนใจ ตกแต่งด้วย Tailwind CSS และ Semantic HTML5
+- `/services` — หน้าบริการและความสนใจด้านเทคโนโลยี (เชื่อมกับ Dropdown และ Mobile Sidebar)
+- `/contact` — หน้าช่องทางติดต่อ (`<address>`) ตกแต่งด้วย Tailwind CSS
 - `/api/hello` — API Endpoint ส่งข้อมูล JSON เกี่ยวกับนักศึกษา
+
+## จุดเด่นด้าน Responsive & Accessibility
+
+- ตั้งค่าสีประจำเว็บใน `app/globals.css` ด้วย `@theme` (`--color-brand: #0d9488`, `--color-brand-dark: #0f766e`)
+- ใช้ฟอนต์ `Noto_Sans_Thai` และ `<html lang="th">`
+- Sticky Footer ด้วย CSS Modules (`app/components/Footer.module.css`)
+- Navbar มี Dropdown เมนูบน Desktop (`md:flex`) และ Sidebar เลื่อนเปิด-ปิดบนมือถือ (`md:hidden`) พร้อม `aria-label`, `aria-expanded`, `aria-controls`, และ `inert`
 
 ## วิธีรันโปรเจกต์ด้วย Docker Compose
 
@@ -26,6 +34,7 @@ docker compose up -d --build
 หลังจากรันแล้ว สามารถเข้าชมได้ที่:
 
 - เว็บไซต์หลัก: `http://localhost:3000`
+- หน้าบริการ: `http://localhost:3000/services`
 - API Endpoint: `http://localhost:3000/api/hello`
 
 คำสั่งหยุดการทำงาน:
@@ -34,8 +43,10 @@ docker compose up -d --build
 docker compose down
 ```
 
-## ตรวจสอบประวัติ Git
+## ตรวจสอบคุณภาพโค้ดและประวัติ Git
 
 ```bash
-git log --oneline --graph
+npm run lint
+npm run build
+git log --oneline
 ```
