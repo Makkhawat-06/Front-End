@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Navbar from "./components/Navbar";
+import { Noto_Sans_Thai } from "next/font/google";
+import Footer from "./components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const notoSansThai = Noto_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "มรรควัฒน์ นันหน | เว็บไซต์ Next.js ส่วนตัวบน Docker",
+  title: "มรรควัฒน์ นันหน | เว็บไซต์ Portfolio ส่วนตัว",
   description:
-    "เว็บไซต์แนะนำตัวของ มรรควัฒน์ นันหน ปวส. 1/1 สาขาวิชาเทคโนโลยีสารสนเทศ พัฒนาด้วย Next.js และรันบน Docker Compose",
+    "เว็บไซต์แฟ้มสะสมผลงานของ มรรควัฒน์ นันหน นักศึกษา ปวส. 1/1 สาขาวิชาเทคโนโลยีสารสนเทศ",
 };
 
 export default function RootLayout({
@@ -25,18 +20,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="th"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <Navbar />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
-          {children}
-        </main>
-        <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © 2026 มรรควัฒน์ นันหน — ปวส. 1/1 สาขาวิชาเทคโนโลยีสารสนเทศ
-        </footer>
+    <html lang="th">
+      <body
+        className={`${notoSansThai.className} flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased`}
+      >
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );
