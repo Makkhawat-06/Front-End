@@ -2,11 +2,12 @@ import Link from "next/link";
 import Counter from "./components/Counter";
 
 const skills = [
-  { name: "HTML5 & CSS3", level: "โครงสร้างและตกแต่งหน้าเว็บ Responsive" },
+  { name: "HTML5 & CSS3", level: "โครงสร้างและตกแต่งหน้าเว็บ Responsive ด้วย Tailwind CSS" },
   { name: "JavaScript / TypeScript", level: "พัฒนาเว็บแอปพลิเคชันแบบ Type-safe" },
   { name: "React & Next.js", level: "Frontend & Full-stack Framework" },
   { name: "Node.js & REST API", level: "พัฒนา Backend และ API Endpoint" },
   { name: "Git & GitHub", level: "การจัดการเวอร์ชัน Branch และ Merge" },
+  { name: "SQL & Database", level: "ออกแบบและจัดการฐานข้อมูล" },
 ];
 
 export default function Home() {
