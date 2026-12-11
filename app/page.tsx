@@ -6,7 +6,8 @@ const skills = [
   { name: "JavaScript / TypeScript", level: "พัฒนาเว็บแอปพลิเคชันแบบ Type-safe" },
   { name: "React & Next.js", level: "Frontend & Full-stack Framework" },
   { name: "Node.js & REST API", level: "พัฒนา Backend และ API Endpoint" },
-  { name: "Git & GitHub", level: "การจัดการเวอร์ชัน Branch และ Merge" },
+  { name: "Docker & Docker Compose", level: "จำลองสภาพแวดล้อมและรัน Container" },
+  { name: "Git & GitHub", level: "การจัดการเวอร์ชัน Branch, Merge และแก้ Conflict" },
   { name: "SQL & Database", level: "ออกแบบและจัดการฐานข้อมูล" },
 ];
 
