@@ -43,8 +43,6 @@ docker compose up -d --build
 docker compose down
 ```
 
-## ตัวอย่างหน้าจอ (Screenshots)
-
 ### Desktop & Mobile Navigation
 | หน้าแรก + Dropdown (Desktop) | หน้าแรก (Desktop Full Page) |
 | --- | --- |
