@@ -15,7 +15,8 @@
 - `/` — หน้าแรกแบบ Responsive (Hero Section, จุดเด่น 4 การ์ด และ Interactive Counter)
 - `/about` — หน้าข้อมูลส่วนตัวและความสนใจ ตกแต่งด้วย Tailwind CSS และ Semantic HTML5
 - `/services` — หน้าบริการและความสนใจด้านเทคโนโลยี (เชื่อมกับ Dropdown และ Mobile Sidebar)
-- `/students` — หน้าจัดการและสรุปผลคะแนนนักศึกษาด้วย ES6+ (`map`, `filter`, `reduce`, `Math.min`, Spread)
+- `/students` — หน้าจัดการและสรุปผลคะแนนนักศึกษาด้วย ES6+ (`map`, `filter`, `reduce`, `Math.min`, Spread) และ `countBy`
+- `/progress` — หน้าความก้าวหน้าการเรียนรู้ด้วย TypeScript Strict Mode (รองรับสถานะ `review` และ `finishedAt?: string`)
 - `/contact` — หน้าช่องทางติดต่อ (`<address>`) ตกแต่งด้วย Tailwind CSS
 - `/api/hello` — API Endpoint ส่งข้อมูล JSON เกี่ยวกับนักศึกษา
 
@@ -71,8 +72,15 @@ docker compose down
 | --- | --- |
 | ![Students Filtered Desktop](screenshots/11-students-filtered.png) | ![Students Mobile](screenshots/12-students-mobile.png) |
 
+### ความก้าวหน้าการเรียนรู้ (ใบงานที่ 4: TypeScript)
+| `/progress` แสดงผลบน Desktop | `/progress` แสดงผลบนมือถือ (Mobile 375px) |
+| --- | --- |
+| ![Progress Desktop](screenshots/13-progress-desktop.png) | ![Progress Mobile](screenshots/14-progress-mobile.png) |
+
 ```bash
 node playground/05-my-practice.mjs
+npx tsc --noEmit
+npx tsx playground/07-my-types.ts
 ```
 
 ## ตรวจสอบคุณภาพโค้ดและประวัติ Git
