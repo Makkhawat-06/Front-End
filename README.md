@@ -63,9 +63,9 @@ docker compose down
 | --- | --- |
 | ![Desktop Contact](screenshots/07-desktop-contact.png) | ![Mobile Contact](screenshots/08-mobile-contact.png) |
 
-| บริการและความสนใจ (`/services` Desktop) |
-| --- |
-| ![Desktop Services](screenshots/09-desktop-services.png) |
+| บริการและความสนใจ (`/services` Desktop) | API Endpoint (`/api/hello`) |
+| --- | --- |
+| ![Desktop Services](screenshots/09-desktop-services.png) | ![API Hello](screenshots/10-api-hello.png) |
 
 ## ตรวจสอบคุณภาพโค้ดและประวัติ Git
 
