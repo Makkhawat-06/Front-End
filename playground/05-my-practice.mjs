@@ -1,4 +1,4 @@
-import { students, getGradeLabel, summarize } from "../data/students.js";
+import { students, getGradeLabel, summarize } from "../data/students.ts";
 
 // ============================================================
 // ใบงานที่ 3: ฝึกปฏิบัติคำสั่ง ES6+ (playground/05-my-practice.mjs)
