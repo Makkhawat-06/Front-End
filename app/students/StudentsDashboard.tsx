@@ -7,11 +7,11 @@ import {
   GRADE_ORDER,
   PASSING_SCORE,
   filterStudents,
-  getGradeLabel,
+  getGrade,
   summarize,
+  type FilterMode,
 } from "@/data/students";
-
-type FilterMode = "all" | "high" | "fail";
+import { countBy } from "@/lib/utils";
 
 export default function StudentsDashboard() {
   const [query, setQuery] = useState("");
@@ -19,6 +19,7 @@ export default function StudentsDashboard() {
 
   const filteredStudents = filterStudents(students, { query, filterMode });
   const summary = summarize(filteredStudents);
+  const gradeCounts = countBy(filteredStudents, (s) => getGrade(s.score));
 
   const summaryCards = [
     {
@@ -49,10 +50,10 @@ export default function StudentsDashboard() {
   ];
 
   const gradeEntries = GRADE_ORDER.filter(
-    (grade) => (summary.gradeCounts[grade] ?? 0) > 0
+    (grade) => (gradeCounts[grade] ?? 0) > 0
   ).map((grade) => ({
     grade,
-    count: summary.gradeCounts[grade] ?? 0,
+    count: gradeCounts[grade] ?? 0,
   }));
 
   return (
@@ -165,7 +166,7 @@ export default function StudentsDashboard() {
             จำนวนนักศึกษาแต่ละเกรด (ลดรูปด้วย reduce)
           </h2>
           <span className="max-w-full break-all rounded-xl bg-teal-50 px-3 py-1 font-mono text-xs font-medium text-brand">
-            {JSON.stringify(summary.gradeCounts)}
+            {JSON.stringify(gradeCounts)}
           </span>
         </div>
 
@@ -222,7 +223,7 @@ export default function StudentsDashboard() {
             <div className="grid gap-4 md:hidden">
               {filteredStudents.map((student) => {
                 const passed = student.score >= PASSING_SCORE;
-                const grade = getGradeLabel(student.score);
+                const grade = getGrade(student.score);
                 return (
                   <article
                     key={student.id}
@@ -280,7 +281,7 @@ export default function StudentsDashboard() {
                 <tbody className="divide-y divide-slate-200">
                   {filteredStudents.map((student) => {
                     const passed = student.score >= PASSING_SCORE;
-                    const grade = getGradeLabel(student.score);
+                    const grade = getGrade(student.score);
                     return (
                       <tr
                         key={student.id}
