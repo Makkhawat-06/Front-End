@@ -10,6 +10,7 @@ export type FilterMode = "all" | "high" | "fail";
 export interface FilterOptions {
   query?: string;
   filterMode?: FilterMode;
+  passScore?: number;
 }
 
 export interface ScoreSummary {
@@ -72,7 +73,11 @@ export const getGradeLabel = getGrade;
  */
 export function filterStudents(
   list: readonly Student[],
-  { query = "", filterMode = "all" }: FilterOptions = {}
+  {
+    query = "",
+    filterMode = "all",
+    passScore = PASSING_SCORE,
+  }: FilterOptions = {}
 ): Student[] {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -86,7 +91,7 @@ export function filterStudents(
     if (!matchesQuery) return false;
 
     if (filterMode === "high") return student.score >= HIGH_SCORE;
-    if (filterMode === "fail") return student.score < PASSING_SCORE;
+    if (filterMode === "fail") return student.score < passScore;
     return true;
   });
 }
@@ -94,7 +99,10 @@ export function filterStudents(
 /**
  * สรุปสถิติคะแนนด้วย reduce(), countBy() และ Math.min / Math.max ร่วมกับ Spread
  */
-export function summarize(list: readonly Student[]): ScoreSummary {
+export function summarize(
+  list: readonly Student[],
+  passScore: number = PASSING_SCORE
+): ScoreSummary {
   if (list.length === 0) {
     return {
       count: 0,
@@ -111,7 +119,7 @@ export function summarize(list: readonly Student[]): ScoreSummary {
   const scores = list.map((student) => student.score);
   const totalScore = list.reduce((sum, student) => sum + student.score, 0);
   const passCount = list.reduce(
-    (count, student) => (student.score >= PASSING_SCORE ? count + 1 : count),
+    (count, student) => (student.score >= passScore ? count + 1 : count),
     0
   );
   const gradeCounts = list.reduce<Record<string, number>>((acc, student) => {

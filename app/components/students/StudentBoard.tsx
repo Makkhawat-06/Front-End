@@ -1,25 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useReducer, useState } from "react";
 import Link from "next/link";
 import {
-  students,
-  GRADE_ORDER,
-  PASSING_SCORE,
+  students as initialStudents,
   filterStudents,
   getGrade,
   summarize,
   type FilterMode,
 } from "@/data/students";
-import { countBy } from "@/lib/utils";
+import { studentsReducer } from "@/lib/studentsReducer";
+import { usePassScore } from "./PassScoreProvider";
+import Toolbar from "./Toolbar";
+import GradeSummary from "./GradeSummary";
 
-export default function StudentsDashboard() {
+export default function StudentBoard() {
+  const [studentList, dispatch] = useReducer(studentsReducer, [
+    ...initialStudents,
+  ]);
   const [query, setQuery] = useState("");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
+  const { passScore, setPassScore } = usePassScore();
 
-  const filteredStudents = filterStudents(students, { query, filterMode });
-  const summary = summarize(filteredStudents);
-  const gradeCounts = countBy(filteredStudents, (s) => getGrade(s.score));
+  const filteredStudents = filterStudents(studentList, {
+    query,
+    filterMode,
+    passScore,
+  });
+  const summary = summarize(filteredStudents, passScore);
+
+  const handleClear = () => {
+    if (confirm("ต้องการล้างรายชื่อนักศึกษาทั้งหมดใช่หรือไม่?")) {
+      dispatch({ type: "clear" });
+    }
+  };
+
+  const handleReset = () => {
+    dispatch({ type: "reset", payload: initialStudents });
+  };
 
   const summaryCards = [
     {
@@ -49,22 +67,15 @@ export default function StudentsDashboard() {
     },
   ];
 
-  const gradeEntries = GRADE_ORDER.filter(
-    (grade) => (gradeCounts[grade] ?? 0) > 0
-  ).map((grade) => ({
-    grade,
-    count: gradeCounts[grade] ?? 0,
-  }));
-
   return (
     <section
       aria-labelledby="students-heading"
       className="mx-auto max-w-6xl space-y-8 px-4 py-12"
     >
-      {/* ส่วนหัวหน้า */}
+      {/* ส่วนหัวหน้า + Toolbar */}
       <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold tracking-wider text-brand uppercase">
-          ES6+ Student Score System
+          ES6+ &amp; React State Architecture
         </p>
         <h1
           id="students-heading"
@@ -73,70 +84,36 @@ export default function StudentsDashboard() {
           ระบบคะแนนนักศึกษา
         </h1>
         <p className="mt-2 text-slate-600">
-          จัดการและสรุปผลคะแนนนักศึกษาด้วย{" "}
+          จัดการข้อมูลด้วย{" "}
           <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm text-brand">
-            map()
+            studentsReducer
           </code>
-          ,{" "}
+          , คอมโพเนนต์{" "}
           <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm text-brand">
-            filter()
-          </code>
-          ,{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm text-brand">
-            reduce()
+            GradeSummary
           </code>{" "}
-          และ{" "}
+          และจำเกณฑ์ผ่านใน{" "}
           <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm text-brand">
-            Math.min(...scores)
+            useLocalStorage
           </code>
         </p>
 
-        {/* ช่องค้นหา + ตัวเลือกกรองข้อมูล */}
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div>
-            <label
-              htmlFor="student-search"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
-            >
-              ค้นหานักศึกษา (ชื่อ, รหัส หรือสาขาวิชา)
-            </label>
-            <input
-              id="student-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="พิมพ์ชื่อ, รหัส 69319... หรือสาขาวิชา"
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="score-filter"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
-            >
-              ตัวกรองเกณฑ์คะแนน
-            </label>
-            <select
-              id="score-filter"
-              value={filterMode}
-              onChange={(e) => setFilterMode(e.target.value as FilterMode)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
-            >
-              <option value="all">แสดง: ทั้งหมด</option>
-              <option value="high">เฉพาะผู้ที่ได้ 80 คะแนนขึ้นไป</option>
-              <option value="fail">เฉพาะผู้ไม่ผ่าน</option>
-            </select>
-          </div>
-        </div>
+        <Toolbar
+          query={query}
+          onQueryChange={setQuery}
+          filterMode={filterMode}
+          onFilterModeChange={setFilterMode}
+          passScore={passScore}
+          onPassScoreChange={setPassScore}
+          totalCount={studentList.length}
+          onClear={handleClear}
+          onReset={handleReset}
+        />
       </header>
 
       {/* การ์ดสรุปผลคะแนน */}
       <section aria-labelledby="summary-heading" className="space-y-4">
-        <h2
-          id="summary-heading"
-          className="text-xl font-bold text-slate-900"
-        >
+        <h2 id="summary-heading" className="text-xl font-bold text-slate-900">
           สรุปสถิติคะแนน
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -153,51 +130,15 @@ export default function StudentsDashboard() {
         </div>
       </section>
 
-      {/* นับจำนวนนักศึกษาแต่ละเกรดด้วย reduce() */}
-      <section
-        aria-labelledby="grade-distribution-heading"
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2
-            id="grade-distribution-heading"
-            className="text-xl font-bold text-slate-900"
-          >
-            จำนวนนักศึกษาแต่ละเกรด (ลดรูปด้วย reduce)
-          </h2>
-          <span className="max-w-full break-all rounded-xl bg-teal-50 px-3 py-1 font-mono text-xs font-medium text-brand">
-            {JSON.stringify(gradeCounts)}
-          </span>
-        </div>
-
-        {gradeEntries.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">
-            ไม่พบข้อมูลสำหรับคำนวณเกรดตามเงื่อนไขที่เลือก
-          </p>
-        ) : (
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-            {gradeEntries.map((item) => (
-              <li
-                key={item.grade}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
-              >
-                <span className="font-semibold text-slate-800">
-                  เกรด {item.grade}
-                </span>
-                <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">
-                  {item.count} คน
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {/* คอมโพเนนต์ GradeSummary */}
+      <GradeSummary students={filteredStudents} />
 
       {/* รายชื่อนักศึกษาด้วย map() */}
       <section aria-labelledby="list-heading" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="list-heading" className="text-xl font-bold text-slate-900">
-            รายชื่อนักศึกษา ({filteredStudents.length} จาก {students.length} คน)
+            รายชื่อนักศึกษา ({filteredStudents.length} จาก {studentList.length}{" "}
+            คน)
           </h2>
           {(query !== "" || filterMode !== "all") && (
             <button
@@ -215,14 +156,16 @@ export default function StudentsDashboard() {
 
         {filteredStudents.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
-            ไม่พบนักศึกษาที่ตรงกับคำค้นหาและตัวกรองที่เลือก
+            {studentList.length === 0
+              ? "รายชื่อนักศึกษาถูกล้างแล้ว กดปุ่ม \"คืนค่าข้อมูลเริ่มต้น\" เพื่อนำรายชื่อกลับมา"
+              : "ไม่พบนักศึกษาที่ตรงกับคำค้นหาและตัวกรองที่เลือก"}
           </div>
         ) : (
           <>
-            {/* มุมมองมือถือ (Cards) เพื่อไม่ให้เกิด Scroll แนวนอน */}
+            {/* มุมมองมือถือ (Cards) */}
             <div className="grid gap-4 md:hidden">
               {filteredStudents.map((student) => {
-                const passed = student.score >= PASSING_SCORE;
+                const passed = student.score >= passScore;
                 const grade = getGrade(student.score);
                 return (
                   <article
@@ -256,9 +199,24 @@ export default function StudentsDashboard() {
                           {student.score}
                         </strong>
                       </span>
-                      <span className="font-semibold text-brand">
-                        เกรด {grade}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-semibold text-brand">
+                          เกรด {grade}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            dispatch({
+                              type: "remove",
+                              payload: { id: student.id },
+                            })
+                          }
+                          aria-label={`ลบ ${student.name}`}
+                          className="cursor-pointer rounded border border-slate-200 px-2 py-0.5 text-xs text-rose-600 hover:bg-rose-50"
+                        >
+                          ลบ
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
@@ -276,11 +234,12 @@ export default function StudentsDashboard() {
                     <th className="px-6 py-3.5 text-right">คะแนน</th>
                     <th className="px-6 py-3.5 text-center">เกรด</th>
                     <th className="px-6 py-3.5 text-center">สถานะ</th>
+                    <th className="px-6 py-3.5 text-center">จัดการ</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {filteredStudents.map((student) => {
-                    const passed = student.score >= PASSING_SCORE;
+                    const passed = student.score >= passScore;
                     const grade = getGrade(student.score);
                     return (
                       <tr
@@ -312,6 +271,21 @@ export default function StudentsDashboard() {
                           >
                             {passed ? "ผ่าน" : "ไม่ผ่าน"}
                           </span>
+                        </td>
+                        <td className="px-6 py-3.5 text-center">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              dispatch({
+                                type: "remove",
+                                payload: { id: student.id },
+                              })
+                            }
+                            aria-label={`ลบ ${student.name}`}
+                            className="cursor-pointer rounded border border-slate-200 px-2.5 py-1 text-xs font-medium text-rose-600 transition-colors hover:bg-rose-50"
+                          >
+                            ลบ
+                          </button>
                         </td>
                       </tr>
                     );
