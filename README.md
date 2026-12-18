@@ -43,6 +43,30 @@ docker compose up -d --build
 docker compose down
 ```
 
+## ตัวอย่างหน้าจอ (Screenshots)
+
+### Desktop & Mobile Navigation
+| หน้าแรก + Dropdown (Desktop) | หน้าแรก (Desktop Full Page) |
+| --- | --- |
+| ![Desktop Home Dropdown](screenshots/01-desktop-home-dropdown.png) | ![Desktop Home Full](screenshots/02-desktop-home-full.png) |
+
+| หน้าแรก (Mobile 375px) | Mobile Sidebar เปิดเมนูย่อย |
+| --- | --- |
+| ![Mobile Home](screenshots/03-mobile-home.png) | ![Mobile Sidebar Open](screenshots/04-mobile-sidebar-open.png) |
+
+### หน้า About, Contact และ Services
+| เกี่ยวกับฉัน (`/about` Desktop) | เกี่ยวกับฉัน (`/about` Mobile) |
+| --- | --- |
+| ![Desktop About](screenshots/05-desktop-about.png) | ![Mobile About](screenshots/06-mobile-about.png) |
+
+| ช่องทางติดต่อ (`/contact` Desktop) | ช่องทางติดต่อ (`/contact` Mobile) |
+| --- | --- |
+| ![Desktop Contact](screenshots/07-desktop-contact.png) | ![Mobile Contact](screenshots/08-mobile-contact.png) |
+
+| บริการและความสนใจ (`/services` Desktop) |
+| --- |
+| ![Desktop Services](screenshots/09-desktop-services.png) |
+
 ## ตรวจสอบคุณภาพโค้ดและประวัติ Git
 
 ```bash
