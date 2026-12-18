@@ -15,6 +15,7 @@
 - `/` — หน้าแรกแบบ Responsive (Hero Section, จุดเด่น 4 การ์ด และ Interactive Counter)
 - `/about` — หน้าข้อมูลส่วนตัวและความสนใจ ตกแต่งด้วย Tailwind CSS และ Semantic HTML5
 - `/services` — หน้าบริการและความสนใจด้านเทคโนโลยี (เชื่อมกับ Dropdown และ Mobile Sidebar)
+- `/students` — หน้าจัดการและสรุปผลคะแนนนักศึกษาด้วย ES6+ (`map`, `filter`, `reduce`, `Math.min`, Spread)
 - `/contact` — หน้าช่องทางติดต่อ (`<address>`) ตกแต่งด้วย Tailwind CSS
 - `/api/hello` — API Endpoint ส่งข้อมูล JSON เกี่ยวกับนักศึกษา
 
@@ -64,6 +65,15 @@ docker compose down
 | บริการและความสนใจ (`/services` Desktop) | API Endpoint (`/api/hello`) |
 | --- | --- |
 | ![Desktop Services](screenshots/09-desktop-services.png) | ![API Hello](screenshots/10-api-hello.png) |
+
+### ระบบคะแนนนักศึกษา (ใบงานที่ 3: ES6+)
+| `/students` กรองคะแนน >= 80 (Desktop) | `/students` แสดงผลบนมือถือ (Mobile 375px) |
+| --- | --- |
+| ![Students Filtered Desktop](screenshots/11-students-filtered.png) | ![Students Mobile](screenshots/12-students-mobile.png) |
+
+```bash
+node playground/05-my-practice.mjs
+```
 
 ## ตรวจสอบคุณภาพโค้ดและประวัติ Git
 
