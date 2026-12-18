@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import StudentsDashboard from "./StudentsDashboard";
+import { PassScoreProvider } from "@/app/components/students/PassScoreProvider";
+import StudentBoard from "@/app/components/students/StudentBoard";
 
 export const metadata: Metadata = {
   title: "ระบบคะแนนนักศึกษา | Makkhawat.dev",
   description:
-    "แปลง กรอง และสรุปผลคะแนนนักศึกษาด้วย ES6+ (map, filter, reduce, Math.min และ Spread)",
+    "จัดการและสรุปผลคะแนนนักศึกษาด้วย StudentBoard, GradeSummary, studentsReducer และ useLocalStorage",
 };
 
 export default function StudentsPage() {
-  return <StudentsDashboard />;
+  return (
+    <PassScoreProvider>
+      <StudentBoard />
+    </PassScoreProvider>
+  );
 }
